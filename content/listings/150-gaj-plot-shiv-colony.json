@@ -1,0 +1,26 @@
+{
+    "title":  "150 Gaj Plot, Shiv Colony",
+    "purpose":  "sale",
+    "category":  "plot",
+    "status":  "available",
+    "featured":  false,
+    "price":  0,
+    "priceLabel":  "Price on request",
+    "location":  "Shiv Colony",
+    "city":  "",
+    "area":  150,
+    "areaUnit":  "sqyd",
+    "facing":  "South",
+    "photos":  [
+
+               ],
+    "description":  "Residential plot in an approved colony with a boundary wall and a 25 ft road in front. Good for building a home at an affordable budget.",
+    "amenities":  [
+                      "Approved colony",
+                      "25 ft road",
+                      "Boundary wall"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-02"
+}

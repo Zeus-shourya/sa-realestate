@@ -1,0 +1,32 @@
+{
+    "title":  "Skyline Residency",
+    "developer":  "Sample Builders",
+    "stage":  "ready",
+    "featured":  true,
+    "location":  "Sector 18",
+    "city":  "",
+    "offering":  "2 \u0026 3 BHK apartments",
+    "priceFrom":  "From 48 Lakh",
+    "possession":  "Immediate",
+    "rera":  "",
+    "photos":  [
+
+               ],
+    "brochure":  "",
+    "description":  "Ready-to-move apartments with lifts, full power backup, covered parking and a rooftop garden. Bank loans available from leading banks.",
+    "highlights":  [
+                       "Ready to move",
+                       "Bank loan approved",
+                       "Corner towers with open views"
+                   ],
+    "amenities":  [
+                      "Lifts",
+                      "Power backup",
+                      "Covered parking",
+                      "Rooftop garden",
+                      "CCTV"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-09-15"
+}

@@ -1,0 +1,28 @@
+{
+    "title":  "Double-storey SCO on Main Market Road",
+    "purpose":  "sale",
+    "category":  "commercial",
+    "status":  "available",
+    "featured":  true,
+    "price":  21000000,
+    "priceLabel":  "",
+    "location":  "Main Market Road",
+    "city":  "",
+    "area":  1800,
+    "areaUnit":  "sqft",
+    "facing":  "North",
+    "photos":  [
+
+               ],
+    "description":  "Shop-cum-office on the busiest stretch of the market road with heavy footfall all day. Ground floor plus first floor, 20 ft frontage and space for signage.\n\nIdeal for showrooms, banks, clinics or coaching centres. Currently vacant.",
+    "amenities":  [
+                      "20 ft frontage",
+                      "Main road facing",
+                      "Ground + 1st floor",
+                      "Parking in front",
+                      "Ready to use"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-08"
+}

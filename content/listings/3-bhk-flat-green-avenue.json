@@ -1,0 +1,32 @@
+{
+    "title":  "3 BHK Flat, Green Avenue Apartments",
+    "purpose":  "sale",
+    "category":  "flat",
+    "status":  "available",
+    "featured":  true,
+    "price":  6200000,
+    "priceLabel":  "",
+    "location":  "Green Avenue",
+    "city":  "",
+    "area":  1450,
+    "areaUnit":  "sqft",
+    "bedrooms":  3,
+    "bathrooms":  3,
+    "furnishing":  "semi",
+    "facing":  "East",
+    "photos":  [
+
+               ],
+    "description":  "Bright 3 BHK on the 4th floor of a gated society with lift, power backup and covered parking. Modular kitchen, wardrobes in all bedrooms and two balconies with an open view.\n\nThe society has 24x7 security, a children\u0027s play area and a small gym.",
+    "amenities":  [
+                      "Lift",
+                      "Power backup",
+                      "Covered parking",
+                      "24x7 security",
+                      "Modular kitchen",
+                      "Gym"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-09"
+}

@@ -1,0 +1,28 @@
+{
+    "title":  "200 Gaj Corner Plot, Sector 14",
+    "purpose":  "sale",
+    "category":  "plot",
+    "status":  "available",
+    "featured":  true,
+    "price":  8500000,
+    "priceLabel":  "",
+    "location":  "Sector 14",
+    "city":  "",
+    "area":  200,
+    "areaUnit":  "sqyd",
+    "facing":  "North-East",
+    "photos":  [
+
+               ],
+    "description":  "East and north-facing corner plot in a well-developed sector with all services in place: water, sewer, electricity and a 30 ft wide road on two sides.\n\nThe park is a 1-minute walk away and the market is 5 minutes away. Clear title and freehold, ready for registry.",
+    "amenities":  [
+                      "Corner plot",
+                      "30 ft road on two sides",
+                      "Park facing",
+                      "Freehold",
+                      "Registry ready"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-10"
+}

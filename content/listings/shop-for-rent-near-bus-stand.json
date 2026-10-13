@@ -1,0 +1,27 @@
+{
+    "title":  "Shop for Rent near Bus Stand",
+    "purpose":  "rent",
+    "category":  "commercial",
+    "status":  "available",
+    "featured":  false,
+    "price":  25000,
+    "priceLabel":  "",
+    "location":  "Near Bus Stand",
+    "city":  "",
+    "area":  320,
+    "areaUnit":  "sqft",
+    "facing":  "South",
+    "photos":  [
+
+               ],
+    "description":  "Ground-floor shop with shutter, washroom and a 3-phase electricity connection. Constant footfall from the bus stand. Suitable for a mobile store, pharmacy or food outlet.",
+    "amenities":  [
+                      "Ground floor",
+                      "Washroom",
+                      "3-phase connection",
+                      "High footfall"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-05"
+}

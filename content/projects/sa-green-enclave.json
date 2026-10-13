@@ -1,0 +1,32 @@
+{
+    "title":  "Green Enclave",
+    "developer":  "Sample Developers",
+    "stage":  "ongoing",
+    "featured":  true,
+    "location":  "Bypass Road",
+    "city":  "",
+    "offering":  "Residential plots, 100–300 sq yd",
+    "priceFrom":  "From 32 Lakh",
+    "possession":  "Dec 2027",
+    "rera":  "",
+    "photos":  [
+
+               ],
+    "brochure":  "",
+    "description":  "A gated plotted township with wide internal roads, landscaped parks and underground electricity. Plots in a range of sizes to suit every budget, with easy payment plans.\n\nThe township is 5 minutes from the national highway and close to upcoming schools and hospitals.",
+    "highlights":  [
+                       "Gated \u0026 secured campus",
+                       "40 ft \u0026 30 ft internal roads",
+                       "Underground cabling",
+                       "Easy payment plan"
+                   ],
+    "amenities":  [
+                      "Club house",
+                      "Park \u0026 jogging track",
+                      "Kids play area",
+                      "24x7 security"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-01"
+}

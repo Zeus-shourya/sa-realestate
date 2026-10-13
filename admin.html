@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website editor | SA Real Estate</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .steps li { counter-increment: s; position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 16px 16px 64px; }
+    .steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 700 .95rem var(--font-head); }
+    .steps b { color: var(--navy); }
+    .steps .hi { display: block; color: var(--muted); font-size: .93rem; margin-top: 4px; }
+    .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .tips div { background: var(--aqua-soft); border-radius: var(--r); padding: 16px; }
+    .tips h3 { font-size: 1rem; margin-bottom: 4px; }
+    .tips p { margin: 0; font-size: .93rem; }
+  </style>
+</head>
+<body>
+  <section class="page-head"><div class="wrap">
+    <div class="crumbs"><a href="index.html">← Back to website</a></div>
+    <h1>Website editor</h1>
+    <p>Add properties and projects, upload photos and update your contact details yourself, with no coding needed.</p>
+    <p style="margin-top:20px"><a class="btn btn--aqua" href="https://app.pagescms.org" target="_blank" rel="noopener">Open the editor →</a></p>
+  </div></section>
+
+  <main class="section" style="padding-top:48px"><div class="wrap" style="max-width:860px">
+    <h2>Add a new property</h2>
+    <ol class="steps">
+      <li><b>Open the editor</b> with the button above and log in with the email your web designer invited.
+        <span class="hi">ऊपर वाले बटन से Editor खोलें और अपने invite वाले email से login करें।</span></li>
+      <li>Click <b>Properties</b> → <b>Add an entry</b>.
+        <span class="hi">बाईं तरफ़ <b>Properties</b> पर क्लिक करें, फिर <b>Add an entry</b> दबाएँ।</span></li>
+      <li>Fill in <b>title, Sale/Rent, type, price, locality and size</b>. Price is in rupees, numbers only: <b>4500000</b> = ₹45 Lakh. For rent, enter the monthly rent.
+        <span class="hi">Title, Sale/Rent, type, price, locality और size भरें। Price सिर्फ़ अंकों में: 4500000 = ₹45 लाख।</span></li>
+      <li>Under <b>Photos</b>, click <b>Add</b> and upload pictures from your phone or computer. The first photo is the cover.
+        <span class="hi"><b>Photos</b> में फ़ोटो upload करें। पहली फ़ोटो cover बनेगी।</span></li>
+      <li>Click <b>Save</b>. The website updates in about <b>1–2 minutes</b>.
+        <span class="hi"><b>Save</b> दबाएँ। 1–2 मिनट में वेबसाइट पर दिखने लगेगा।</span></li>
+    </ol>
+
+    <h2 style="margin-top:48px">Good to know</h2>
+    <div class="tips">
+      <div><h3>Sold or rented?</h3><p>Open the property and change <b>Status</b> to Sold or Rented. It stays on the site with a badge.</p></div>
+      <div><h3>Remove from website</h3><p>Set <b>Status</b> to <b>Hidden</b>. You can bring it back any time. Use Delete only if you never need it again.</p></div>
+      <div><h3>Home page</h3><p>Tick <b>Show on home page</b> to feature a property or project on the home page.</p></div>
+      <div><h3>Phone, address, about us</h3><p>Open <b>Website settings</b> to change your phone, WhatsApp, address, home page headline, reviews and social links.</p></div>
+      <div><h3>Photos</h3><p>Phone photos are fine. They're compressed automatically. Landscape (horizontal) photos look best.</p></div>
+      <div><h3>Video</h3><p>Upload the video to YouTube, then paste its link in <b>YouTube video link</b>.</p></div>
+    </div>
+  </div></main>
+</body>
+</html>

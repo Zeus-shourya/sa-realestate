@@ -1,0 +1,31 @@
+{
+    "title":  "City Centre Market",
+    "developer":  "Sample Infra",
+    "stage":  "upcoming",
+    "featured":  true,
+    "location":  "Main Market Road",
+    "city":  "",
+    "offering":  "Shops, SCOs \u0026 office spaces",
+    "priceFrom":  "From 55 Lakh",
+    "possession":  "Mar 2028",
+    "rera":  "",
+    "photos":  [
+
+               ],
+    "brochure":  "",
+    "description":  "A new commercial hub with ground-floor retail, first-floor offices and ample visitor parking, on the busiest road in the city. Early-bird prices for the first bookings.",
+    "highlights":  [
+                       "Main road frontage",
+                       "Early-bird pricing",
+                       "Assured footfall location"
+                   ],
+    "amenities":  [
+                      "Visitor parking",
+                      "Lifts",
+                      "Power backup",
+                      "Food court"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-09-01"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "SA Real Estate",
+  "tagline": "Plots · Flats · Commercial · Rentals",
+  "phone": "+91 99999 99999",
+  "whatsapp": "919999999999",
+  "email": "info@sarealestate.in",
+  "address": "Office address — update in Website settings",
+  "city": "",
+  "hours": "Mon–Sun, 10:00 AM – 7:00 PM",
+  "mapEmbed": "",
+  "heroTitle": "Find the right property, without the runaround.",
+  "heroSubtitle": "Plots, flats, shops and rentals, all verified by our team before they go on this page. Tell us your budget and we'll shortlist the best options for you.",
+  "heroImage": "",
+  "stats": [
+    { "value": "500+", "label": "Happy families" },
+    { "value": "12+", "label": "Years in real estate" },
+    { "value": "150+", "label": "Active listings" },
+    { "value": "100%", "label": "Paperwork support" }
+  ],
+  "about": "SA Real Estate helps families and investors buy, sell and rent property with complete clarity. We personally visit every property we list, check its documents, and give you honest advice on price and location.\n\nWhether you are buying your first plot, upgrading to a bigger home, looking for a shop on a busy road, or need a tenant for your flat, we handle the search, site visits, negotiation and paperwork, so you can decide with confidence.",
+  "aboutImage": "",
+  "testimonials": [],
+  "social": { "facebook": "", "instagram": "", "youtube": "" },
+  "rera": "",
+  "baseUrl": "https://zeus-shourya.github.io/sa-realestate"
+}

@@ -1,0 +1,30 @@
+{
+    "title":  "2 BHK Flat for Rent, Model Town",
+    "purpose":  "rent",
+    "category":  "flat",
+    "status":  "available",
+    "featured":  true,
+    "price":  16000,
+    "priceLabel":  "",
+    "location":  "Model Town",
+    "city":  "",
+    "area":  1050,
+    "areaUnit":  "sqft",
+    "bedrooms":  2,
+    "bathrooms":  2,
+    "furnishing":  "semi",
+    "facing":  "West",
+    "photos":  [
+
+               ],
+    "description":  "Well-kept 2 BHK on the second floor with wardrobes, fans, lights and a geyser fitted. Families preferred.\n\nSchools, market and the bus stand are within 1 km. 2 months\u0027 security deposit.",
+    "amenities":  [
+                      "Semi-furnished",
+                      "Separate electricity meter",
+                      "Car parking",
+                      "Family preferred"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-07"
+}

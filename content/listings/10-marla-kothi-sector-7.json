@@ -1,0 +1,31 @@
+{
+    "title":  "10 Marla Kothi, Sector 7",
+    "purpose":  "sale",
+    "category":  "house",
+    "status":  "available",
+    "featured":  true,
+    "price":  14500000,
+    "priceLabel":  "",
+    "location":  "Sector 7",
+    "city":  "",
+    "area":  10,
+    "areaUnit":  "marla",
+    "bedrooms":  4,
+    "bathrooms":  4,
+    "furnishing":  "semi",
+    "facing":  "East",
+    "photos":  [
+
+               ],
+    "description":  "Double-storey independent house with 4 bedrooms, a drawing room, a modular kitchen and a terrace. Marble flooring throughout, with a car porch for 2 cars.\n\nThe house is in a quiet lane in a fully developed sector, close to schools and a hospital.",
+    "amenities":  [
+                      "Double storey",
+                      "Car porch for 2",
+                      "Marble flooring",
+                      "Terrace",
+                      "Servant room"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-10-04"
+}

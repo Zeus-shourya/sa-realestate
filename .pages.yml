@@ -1,0 +1,334 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# This file decides which forms the client sees in the editor (app.pagescms.org).
+# Every save in the editor is a commit to this repo; the GitHub Action in
+# .github/workflows/deploy.yml then rebuilds and republishes the site (~1 min).
+
+media:
+  input: images/uploads
+  output: /images/uploads
+  rename: safe
+  categories: [image, document]
+
+content:
+  # ───────────────────────── Properties ─────────────────────────
+  - name: listings
+    label: Properties
+    type: collection
+    path: content/listings
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, purpose, category, location, status]
+      sort: [date, title]
+      search: [title, location]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Property title
+        type: string
+        required: true
+        description: "e.g. 200 Gaj Corner Plot, Sector 14 / 3 BHK Flat, Green Avenue"
+      - name: purpose
+        label: For
+        type: select
+        required: true
+        options:
+          values:
+            - { name: sale, label: Sale }
+            - { name: rent, label: Rent }
+      - name: category
+        label: Property type
+        type: select
+        required: true
+        options:
+          values:
+            - { name: plot, label: Plot }
+            - { name: flat, label: Flat / Apartment }
+            - { name: house, label: House / Kothi / Villa }
+            - { name: commercial, label: "Commercial (Shop / Office / SCO)" }
+            - { name: agricultural, label: Agricultural land }
+      - name: status
+        label: Status
+        type: select
+        required: true
+        description: "Sold / Rented properties stay visible with a badge. 'Hidden' removes it from the website without deleting it."
+        options:
+          values:
+            - { name: available, label: Available }
+            - { name: sold, label: Sold }
+            - { name: rented, label: Rented }
+            - { name: hidden, label: Hidden (not shown on website) }
+      - name: featured
+        label: Show on home page
+        type: boolean
+      - name: price
+        label: Price in ₹ (numbers only)
+        type: number
+        options:
+          min: 0
+        description: "Sale: full price, e.g. 4500000 for 45 Lakh. Rent: monthly rent, e.g. 18000. Leave empty for 'Price on request'."
+      - name: priceLabel
+        label: Price text (optional)
+        type: string
+        description: "Overrides the price shown, e.g. '₹45 Lakh onwards' or 'Negotiable'."
+      - name: location
+        label: Locality / Sector
+        type: string
+        required: true
+      - name: city
+        label: City
+        type: string
+      - name: area
+        label: Size
+        type: number
+        options:
+          min: 0
+      - name: areaUnit
+        label: Size unit
+        type: select
+        options:
+          values:
+            - { name: sqft, label: sq ft }
+            - { name: sqyd, label: sq yd (gaj) }
+            - { name: marla, label: Marla }
+            - { name: kanal, label: Kanal }
+            - { name: acre, label: Acre }
+      - name: bedrooms
+        label: Bedrooms (BHK)
+        type: number
+        options:
+          min: 0
+      - name: bathrooms
+        label: Bathrooms
+        type: number
+        options:
+          min: 0
+      - name: furnishing
+        label: Furnishing
+        type: select
+        options:
+          values:
+            - { name: unfurnished, label: Unfurnished }
+            - { name: semi, label: Semi-furnished }
+            - { name: full, label: Fully furnished }
+      - name: facing
+        label: Facing
+        type: select
+        options:
+          values: [East, West, North, South, North-East, North-West, South-East, South-West]
+      - name: photos
+        label: Photos
+        type: image
+        description: "First photo is the cover. Drag to reorder. Phone photos are fine — they are compressed automatically."
+        options:
+          multiple:
+            max: 25
+          unique: true
+          extensions: [jpg, jpeg, png, webp]
+      - name: description
+        label: Description
+        type: text
+        description: "Leave an empty line between paragraphs."
+      - name: amenities
+        label: Features & amenities
+        type: string
+        list: true
+        description: "One per line, e.g. Corner plot, 30 ft road, Park facing, Lift, Covered parking"
+      - name: videoUrl
+        label: YouTube video link (optional)
+        type: string
+      - name: mapLink
+        label: Google Maps link (optional)
+        type: string
+      - name: date
+        label: Date listed
+        type: date
+        required: true
+
+  # ───────────────────────── Projects ─────────────────────────
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, location, stage]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+      - name: developer
+        label: Developer / Builder
+        type: string
+      - name: stage
+        label: Project stage
+        type: select
+        required: true
+        options:
+          values:
+            - { name: upcoming, label: Upcoming / New launch }
+            - { name: ongoing, label: Under construction }
+            - { name: ready, label: Ready to move }
+            - { name: completed, label: Completed / Sold out }
+            - { name: hidden, label: Hidden (not shown on website) }
+      - name: featured
+        label: Show on home page
+        type: boolean
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: city
+        label: City
+        type: string
+      - name: offering
+        label: What's on offer
+        type: string
+        description: "e.g. Plots 100–300 sq yd, 2 & 3 BHK flats, SCOs"
+      - name: priceFrom
+        label: Starting price (text)
+        type: string
+        description: "e.g. ₹32 Lakh onwards"
+      - name: possession
+        label: Possession
+        type: string
+        description: "e.g. Dec 2027 / Immediate"
+      - name: rera
+        label: RERA number (optional)
+        type: string
+      - name: photos
+        label: Photos
+        type: image
+        description: "First photo is the cover."
+        options:
+          multiple:
+            max: 30
+          unique: true
+          extensions: [jpg, jpeg, png, webp]
+      - name: brochure
+        label: Brochure PDF (optional)
+        type: file
+      - name: description
+        label: Description
+        type: text
+      - name: highlights
+        label: Highlights
+        type: string
+        list: true
+      - name: amenities
+        label: Amenities
+        type: string
+        list: true
+      - name: videoUrl
+        label: YouTube video link (optional)
+        type: string
+      - name: mapLink
+        label: Google Maps link (optional)
+        type: string
+      - name: date
+        label: Date added
+        type: date
+        required: true
+
+  # ───────────────────────── Site settings ─────────────────────────
+  - name: site
+    label: Website settings
+    type: file
+    path: data/site.json
+    format: json
+    operations:
+      delete: false
+    fields:
+      - name: name
+        label: Business name
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: phone
+        label: Phone number (shown on site)
+        type: string
+        description: "e.g. +91 98123 45678"
+      - name: whatsapp
+        label: WhatsApp number
+        type: string
+        description: "Digits only with country code, no + or spaces, e.g. 919812345678"
+        pattern: "^[0-9]{11,13}$"
+      - name: email
+        label: Email
+        type: string
+      - name: address
+        label: Office address
+        type: text
+      - name: city
+        label: City / service area
+        type: string
+      - name: hours
+        label: Office hours
+        type: string
+      - name: mapEmbed
+        label: Google Maps embed link (optional)
+        type: string
+        description: "Google Maps → Share → Embed a map → copy only the https://www.google.com/maps/embed?... link"
+      - name: heroTitle
+        label: Home page headline
+        type: string
+      - name: heroSubtitle
+        label: Home page sub-headline
+        type: text
+      - name: heroImage
+        label: Home page background photo (optional)
+        type: image
+      - name: stats
+        label: Numbers (home & about page)
+        type: object
+        list:
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: "{value} {label}"
+        fields:
+          - { name: value, label: Number, type: string }
+          - { name: label, label: Label, type: string }
+      - name: about
+        label: About us text
+        type: text
+      - name: aboutImage
+        label: About us photo (optional)
+        type: image
+      - name: testimonials
+        label: Client reviews
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, label: Client name, type: string }
+          - { name: place, label: Locality / what they bought, type: string }
+          - { name: text, label: Review, type: text }
+      - name: social
+        label: Social media links
+        type: object
+        fields:
+          - { name: facebook, label: Facebook, type: string }
+          - { name: instagram, label: Instagram, type: string }
+          - { name: youtube, label: YouTube, type: string }
+      - name: rera
+        label: Agent RERA registration (optional)
+        type: string
+      - name: baseUrl
+        label: Website address
+        type: string
+        description: "Used for Google sitemap. Change only when moving to a custom domain."

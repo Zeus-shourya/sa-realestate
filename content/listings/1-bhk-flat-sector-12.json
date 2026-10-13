@@ -1,0 +1,29 @@
+{
+    "title":  "1 BHK Flat, Sector 12",
+    "purpose":  "sale",
+    "category":  "flat",
+    "status":  "sold",
+    "featured":  false,
+    "price":  2600000,
+    "priceLabel":  "",
+    "location":  "Sector 12",
+    "city":  "",
+    "area":  620,
+    "areaUnit":  "sqft",
+    "bedrooms":  1,
+    "bathrooms":  1,
+    "furnishing":  "unfurnished",
+    "facing":  "North",
+    "photos":  [
+
+               ],
+    "description":  "Compact 1 BHK in a ready-to-move society. Sold through SA Real Estate.",
+    "amenities":  [
+                      "Ready to move",
+                      "Lift",
+                      "Parking"
+                  ],
+    "videoUrl":  "",
+    "mapLink":  "",
+    "date":  "2026-09-20"
+}
