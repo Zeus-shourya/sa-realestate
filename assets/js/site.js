@@ -62,20 +62,85 @@
     return `https://wa.me/${n}${text ? '?text=' + encodeURIComponent(text) : ''}`;
   }
   const tel = (p) => String(p || '').replace(/[^\d+]/g, '');
-  const pageUrl = (path) => new URL(path, location.href).href;
+
+  // ── SEO helpers ──
+  // Absolute addresses come from "Website address" (baseUrl) in Website settings,
+  // never from location, so a local preview can't leak into canonical / og:url.
+  const DEFAULT_BASE = 'https://zeus-shourya.github.io/sa-realestate';
+  const baseOf = (site) => String((site && site.baseUrl) || DEFAULT_BASE).trim().replace(/\/+$/, '') + '/';
+  const absUrl = (site, p) => (/^https?:\/\//i.test(p) ? p : baseOf(site) + src(p));
+  const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[\s,;:.|-]+$/, '') + '…');
+  function headTag(tag, attr, key) {
+    let el = document.head.querySelector(`${tag}[${attr}="${key}"]`);
+    if (!el) { el = document.createElement(tag); el.setAttribute(attr, key); document.head.appendChild(el); }
+    return el;
+  }
+  function addLD(obj) {
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+  }
+  // Website settings still hold placeholders (+91 99999 99999, "Office address —
+  // update in Website settings", empty city). Those must never reach search
+  // engines, so each value is checked before it goes into structured data.
+  const realText = (v) => { v = String(v == null ? '' : v).trim(); return /update in website settings|your city|example\.(com|in)|placeholder|\btodo\b/i.test(v) ? '' : v; };
+  const realPhone = (v) => { const d = tel(v).replace(/^\+?91/, ''); return d.length >= 10 && !/^9+$/.test(d) ? String(v).trim() : ''; };
 
   function youtube(u) {
     const m = String(u || '').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
     return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : '';
   }
 
-  function setMeta(title, desc, image) {
+  // url / image must already be absolute. Without a url the page keeps the
+  // canonical written into its shell by tools/make-pages.ps1.
+  function setMeta(title, desc, url, image) {
     document.title = title;
-    const set = (sel, attr, val) => { const el = $(sel); if (el && val) el.setAttribute(attr, val); };
-    set('meta[name="description"]', 'content', desc);
-    set('meta[property="og:title"]', 'content', title);
-    set('meta[property="og:description"]', 'content', desc);
-    if (image) set('meta[property="og:image"]', 'content', pageUrl(image));
+    const meta = (attr, key, val) => { if (val) headTag('meta', attr, key).setAttribute('content', val); };
+    meta('name', 'description', desc);
+    meta('property', 'og:title', title);
+    meta('property', 'og:description', desc);
+    meta('name', 'twitter:title', title);
+    meta('name', 'twitter:description', desc);
+    if (url) {
+      headTag('link', 'rel', 'canonical').setAttribute('href', url);
+      meta('property', 'og:url', url);
+    }
+    if (image) { meta('property', 'og:image', image); meta('name', 'twitter:image', image); }
+  }
+
+  // Detail pages: the page + its breadcrumb trail, from the item's own data.
+  // Deliberately no Product / Offer: listings carry sample data for now.
+  function detailLD(site, url, name, crumbs) {
+    const base = baseOf(site);
+    addLD({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'WebPage', '@id': url + '#webpage', url, name, inLanguage: 'en-IN',
+          isPartOf: { '@id': base + '#website' }, about: { '@id': base + '#business' }, breadcrumb: { '@id': url + '#breadcrumb' } },
+        { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+          itemListElement: crumbs.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) },
+      ],
+    });
+  }
+
+  // Home: phone / address / city / social links join the business node that
+  // index.html already declares (same @id), but only once they are real.
+  function businessLD(site) {
+    const phone = realPhone(site.phone), addr = realText(site.address), city = realText(site.city);
+    const same = [site.social && site.social.facebook, site.social && site.social.instagram, site.social && site.social.youtube].map(safeUrl).filter(Boolean);
+    if (!phone && !addr && !city && !same.length) return;
+    const base = baseOf(site);
+    const node = { '@context': 'https://schema.org', '@type': 'RealEstateAgent', '@id': base + '#business', name: site.name || 'SA Real Estate', url: base };
+    if (phone) node.telephone = phone;
+    if (addr || city) {
+      node.address = { '@type': 'PostalAddress', addressCountry: 'IN' };
+      if (addr) node.address.streetAddress = addr;
+      if (city) node.address.addressLocality = city;
+    }
+    if (city) node.areaServed = city;
+    if (same.length) node.sameAs = same;
+    addLD(node);
   }
 
   // ───────────── icons ─────────────
@@ -190,7 +255,7 @@
     ].filter(Boolean).join('');
     const n = list(it.photos).length;
     return `<a class="card${done ? ' card--sold' : ''}" href="property.html?id=${encodeURIComponent(it.id)}">
-      <div class="card__media"><img src="${esc(cover(it))}" alt="${esc(it.title)}" loading="lazy" width="800" height="600">
+      <div class="card__media"><img src="${esc(cover(it))}" alt="${esc(it.title)}" loading="lazy" decoding="async" width="800" height="600">
         <div class="card__tags">
           <span class="tag tag--${it.purpose === 'rent' ? 'rent' : 'sale'}">For ${it.purpose === 'rent' ? 'Rent' : 'Sale'}</span>
           <span class="tag">${esc((CAT[it.category] || {}).label || 'Property')}</span>
@@ -208,7 +273,7 @@
 
   function projectCard(p, site) {
     return `<a class="card pcard" href="project.html?id=${encodeURIComponent(p.id)}">
-      <div class="card__media"><img src="${esc(cover(p))}" alt="${esc(p.title)}" loading="lazy" width="800" height="500">
+      <div class="card__media"><img src="${esc(cover(p))}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="800" height="500">
         <div class="card__tags"><span class="tag">${esc(STAGE[p.stage] || 'Project')}</span></div></div>
       <div class="card__body">
         <span class="stage stage--${esc(p.stage)}">${esc(p.offering || STAGE[p.stage] || '')}</span>
@@ -302,7 +367,7 @@
       ['properties.html?type=commercial', 'Commercial', count((l) => l.category === 'commercial'), 'commercial'],
       ['properties.html?purpose=rent', 'Rentals', count((l) => l.purpose === 'rent'), 'house'],
     ];
-    $('#cats').innerHTML = cats.map(([h, l, n, p]) => `<a class="cat" href="${h}"><div class="cat__img"><img src="assets/img/plates/${p}.svg" alt="" loading="lazy"></div>
+    $('#cats').innerHTML = cats.map(([h, l, n, p]) => `<a class="cat" href="${h}"><div class="cat__img"><img src="assets/img/plates/${p}.svg" alt="" loading="lazy" decoding="async"></div>
       <div class="cat__txt"><div><h3>${l}</h3><span>${n} available</span></div><span class="cat__arrow">${I.right}</span></div></a>`).join('');
 
     // featured
@@ -319,7 +384,8 @@
     $('#why').outerHTML = whyHTML();
     $('#quotes').outerHTML = quotesHTML(site) || '<span hidden></span>';
     $('#cta').outerHTML = ctaHTML(site);
-    setMeta(`${site.name || 'SA Real Estate'} | Plots, Flats, Commercial & Rentals`, site.heroSubtitle || '');
+    // Title and description stay as written in index.html (tools/make-pages.ps1).
+    businessLD(site);
   }
 
   function pageProperties({ site, listings }) {
@@ -343,6 +409,9 @@
     </form></div>`;
 
     const titles = { rent: 'Properties for rent', sale: 'Properties for sale' };
+    // The unfiltered page keeps the title / description from properties.html;
+    // a filtered view gets its own. The canonical stays on properties.html.
+    const shell = { title: document.title, desc: ($('meta[name="description"]') || {}).content || '' };
     function apply() {
       const q = state.q.trim().toLowerCase();
       let r = listings.filter((l) =>
@@ -364,7 +433,8 @@
       const u = new URLSearchParams();
       Object.entries(state).forEach(([k, v]) => { if (v && !(k === 'sort' && v === 'new')) u.set(k, v); });
       history.replaceState(null, '', u.toString() ? `?${u}` : location.pathname);
-      setMeta(`${head} | ${site.name || 'SA Real Estate'}`, `Browse ${head.toLowerCase()} listed by ${site.name || 'SA Real Estate'}.`);
+      if (state.purpose || state.type || state.q || state.max || state.bhk) setMeta(`${head} | ${site.name || 'SA Real Estate'}`, `Browse ${head.toLowerCase()} listed by ${site.name || 'SA Real Estate'}.`);
+      else setMeta(shell.title, shell.desc);
     }
 
     $$('.seg button', f).forEach((b) => b.addEventListener('click', () => {
@@ -381,9 +451,9 @@
 
   function gallery(imgs, title) {
     const el = $('#gallery');
-    el.innerHTML = `<button class="gallery__main" type="button" aria-label="Open photo viewer"><img src="${esc(imgs[0])}" alt="${esc(title)}">
+    el.innerHTML = `<button class="gallery__main" type="button" aria-label="Open photo viewer"><img src="${esc(imgs[0])}" alt="${esc(title)}" fetchpriority="high">
         ${imgs.length > 1 ? `<span class="tag tag--photos gallery__count">${I.camera.replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}1 / ${imgs.length}</span>` : ''}</button>
-      ${imgs.length > 1 ? `<div class="gallery__thumbs">${imgs.map((s, i) => `<button type="button" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'} data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`;
+      ${imgs.length > 1 ? `<div class="gallery__thumbs">${imgs.map((s, i) => `<button type="button" aria-label="Photo ${i + 1}"${i ? '' : ' aria-current="true"'} data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}`;
     let cur = 0;
     const show = (i) => {
       cur = (i + imgs.length) % imgs.length;
@@ -420,6 +490,7 @@
     $('#detail-root').innerHTML = `<div class="empty"><h3>This ${what} is no longer available</h3><p>It may have been sold or removed. Have a look at what's available now.</p><a class="btn btn--primary" href="${back}">${label}</a></div>`;
     $('#ph-title').textContent = `${what[0].toUpperCase()}${what.slice(1)} not found`;
     document.title = `Not found | SA Real Estate`;
+    headTag('meta', 'name', 'robots').setAttribute('content', 'noindex, follow');
   }
 
   function enquiryHTML(site, title, url) {
@@ -497,15 +568,25 @@
     const sim = listings.filter((l) => l.id !== it.id && isAvail(l) && l.category === it.category).concat(listings.filter((l) => l.id !== it.id && isAvail(l) && l.purpose === it.purpose && l.category !== it.category)).slice(0, 3);
     if (sim.length) $('#similar').innerHTML = `<div class="section-head"><h2>Similar properties</h2><a href="properties.html?type=${encodeURIComponent(it.category)}">View all →</a></div><div class="grid">${sim.map((l) => propertyCard(l, site)).join('')}</div>`;
 
-    setMeta(`${it.title} | ${priceText(it)} | ${site.name || 'SA Real Estate'}`,
-      `${(CAT[it.category] || {}).label || 'Property'} for ${it.purpose === 'rent' ? 'rent' : 'sale'} in ${loc}. ${area(it)} ${priceText(it)}. ${String(it.description || '').slice(0, 120)}`.replace(/\s+/g, ' ').trim(), imgs[0]);
+    const name = site.name || 'SA Real Estate';
+    const url = `${baseOf(site)}property.html?id=${encodeURIComponent(it.id)}`;
+    const title = [`${it.title} | ${priceText(it)} | ${name}`, `${it.title} | ${name}`, `${it.title} | ${priceText(it)}`].find((t) => t.length <= 60) || it.title;
+    setMeta(title,
+      clip(`${(CAT[it.category] || {}).label || 'Property'} for ${it.purpose === 'rent' ? 'rent' : 'sale'}${loc ? ` in ${loc}` : ''}. ${area(it)} ${priceText(it)}. ${String(it.description || '')}`.replace(/\s+/g, ' ').trim(), 158),
+      url, hasPhotos(it) ? absUrl(site, imgs[0]) : '');
+    detailLD(site, url, it.title, [
+      ['Home', baseOf(site)],
+      ['Properties', `${baseOf(site)}properties.html`],
+      [(CAT[it.category] || {}).plural || 'Properties', `${baseOf(site)}properties.html?type=${encodeURIComponent(it.category || '')}`],
+      [it.title, url],
+    ]);
   }
 
   function pageProjects({ site, projects }) {
     const order = { upcoming: 0, ongoing: 1, ready: 2, completed: 3 };
     const r = projects.slice().sort((a, b) => (order[a.stage] ?? 9) - (order[b.stage] ?? 9) || String(b.date || '').localeCompare(String(a.date || '')));
     $('#results').innerHTML = r.length ? r.map((p) => projectCard(p, site)).join('') : `<div class="empty" style="grid-column:1/-1"><h3>New projects coming soon</h3><p>Ask us about upcoming launches.</p></div>`;
-    setMeta(`Projects | ${site.name || 'SA Real Estate'}`, `New launches, under-construction and ready-to-move projects from ${site.name || 'SA Real Estate'}.`);
+    // Title and description stay as written in projects.html.
   }
 
   function pageProject({ site, projects }) {
@@ -530,7 +611,16 @@
     gallery(imgs, p.title);
     wireShare(p.title);
     actionbar(site, p.title, location.href);
-    setMeta(`${p.title} | ${site.name || 'SA Real Estate'}`, `${p.title}, ${loc}. ${p.offering || ''} ${p.priceFrom || ''}. ${String(p.description || '').slice(0, 120)}`.replace(/\s+/g, ' ').trim(), imgs[0]);
+    const name = site.name || 'SA Real Estate';
+    const url = `${baseOf(site)}project.html?id=${encodeURIComponent(p.id)}`;
+    setMeta(`${p.title} | ${name}`.length <= 60 ? `${p.title} | ${name}` : p.title,
+      clip(`${p.title}${loc ? `, ${loc}` : ''}. ${p.offering || ''} ${p.priceFrom || ''}. ${String(p.description || '')}`.replace(/\s+/g, ' ').replace(/ \./g, '.').trim(), 158),
+      url, hasPhotos(p) ? absUrl(site, imgs[0]) : '');
+    detailLD(site, url, p.title, [
+      ['Home', baseOf(site)],
+      ['Projects', `${baseOf(site)}projects.html`],
+      [p.title, url],
+    ]);
   }
 
   function pageAbout({ site }) {
@@ -538,9 +628,9 @@
     $('#about-root').innerHTML = `<section class="section"><div class="wrap split">
         <div><span class="eyebrow">Who we are</span><h2>${esc(site.name || 'SA Real Estate')}</h2><div class="prose">${paras(site.about)}</div>
           ${statsHTML(site, 'stats--light')}</div>
-        <div class="split__media"><img src="${esc(img)}" alt="${esc(site.name || '')} office"></div>
+        <div class="split__media"><img src="${esc(img)}" alt="${src(site.aboutImage) ? esc(site.name || 'SA Real Estate') : ''}" loading="lazy" decoding="async"></div>
       </div></section>${whyHTML()}${quotesHTML(site)}${ctaHTML(site)}`;
-    setMeta(`About us | ${site.name || 'SA Real Estate'}`, String(site.about || '').slice(0, 160));
+    // Title and description stay as written in about.html.
   }
 
   function pageContact({ site }) {
@@ -564,7 +654,7 @@
       const text = `Hi ${site.name || ''},\nName: ${d.name}\nPhone: ${d.phone}\nLooking for: ${d.interest}${d.budget ? `\nBudget: ${d.budget}` : ''}${d.message ? `\n\n${d.message}` : ''}`;
       window.open(wa(site, text), '_blank', 'noopener');
     });
-    setMeta(`Contact | ${site.name || 'SA Real Estate'}`, `Call or WhatsApp ${site.name || 'SA Real Estate'} to buy, sell or rent property.`);
+    // Title and description stay as written in contact.html.
   }
 
   const PAGES = { home: pageHome, properties: pageProperties, property: pageProperty, projects: pageProjects, project: pageProject, about: pageAbout, contact: pageContact };
